@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Community Auto Repair Service</title>
+
+  <style>
+    :root {
+      --blue: #075fd6;
+      --blue-dark: #0048ad;
+      --navy: #061b33;
+      --text: #06162b;
+      --muted: #526070;
+      --line: #dce3ea;
+      --footer: #071f36;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background: #fff;
+      line-height: 1.45;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .site-header {
+      height: 112px;
+      background: #fff;
+      border-bottom: 1px solid #edf1f5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 44px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .nav-inner {
+      width: 100%;
+      max-width: 1480px;
+      display: grid;
+      grid-template-columns: 300px 1fr 240px;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-mark {
+      width: 68px;
+      height: 68px;
+      border: 6px solid var(--blue);
+      border-radius: 50%;
+      position: relative;
+      flex: 0 0 auto;
+    }
+
+    .brand-mark::before {
+      content: "";
+      position: absolute;
+      width: 54px;
+      height: 22px;
+      border: 4px solid var(--navy);
+      border-radius: 28px 28px 10px 10px;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -44%);
+      background: white;
+    }
+
+    .brand-mark::after {
+      content: "";
+      position: absolute;
+      width: 78px;
+      height: 8px;
+      background: white;
+      left: -11px;
+      top: 30px;
+    }
+
+    .brand-text strong {
+      display: block;
+      font-size: 35px;
+      line-height: .88;
+      letter-spacing: -1px;
+      font-weight: 900;
+      color: var(--navy);
+    }
+
+    .brand-text span {
+      display: block;
+      margin-top: 4px;
+      font-size: 17px;
+      letter-spacing: 1.2px;
+      font-weight: 800;
+      color: var(--blue);
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 54px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: .8px;
+      color: var(--navy);
+    }
+
+    .main-nav a {
+      position: relative;
+      padding: 42px 0;
+    }
+
+    .main-nav a.active::after,
+    .main-nav a:hover::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 26px;
+      height: 4px;
+      background: var(--blue);
+      border-radius: 999px;
+    }
+
+    .phone-link {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 12px;
+      color: var(--blue);
+      font-size: 24px;
+      font-weight: 900;
+    }
+
+    .phone-icon {
+      width: 22px;
+      height: 22px;
+      border: 3px solid var(--blue);
+      border-radius: 7px;
+      transform: rotate(-35deg);
+      display: inline-block;
+    }
+
+    .hero {
+      width: 100%;
+      background: #fff;
+    }
+
+    .hero-image {
+      min-height: 720px;
+      background-image:
+        linear-gradient(
+          to bottom,
+          rgba(255,255,255,.9) 0%,
+          rgba(255,255,255,.58) 22%,
+          rgba(255,255,255,.12) 48%,
+          rgba(255,255,255,0) 100%
+        ),
+        url("https://i.imgur.com/Ii5mUhn.jpeg");
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 72px 40px 0;
+    }
+
+    .hero-image h1 {
+      font-size: clamp(44px, 6vw, 88px);
+      line-height: 1;
+      font-weight: 950;
+      letter-spacing: -2px;
+      text-transform: uppercase;
+      color: var(--navy);
+      text-align: center;
+      max-width: 1250px;
+    }
+
+    .cta-bar {
+      background: #fff;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 31px 58px;
+    }
+
+    .cta-inner {
+      max-width: 1480px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+
+    .cta-button {
+      height: 70px;
+      border: 2px solid #8a99aa;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--navy);
+      text-transform: uppercase;
+      background: white;
+    }
+
+    .cta-button.primary {
+      background: linear-gradient(135deg, var(--blue), var(--blue-dark));
+      color: white;
+      border-color: var(--blue);
+    }
+
+    .button-icon {
+      width: 22px;
+      height: 22px;
+      border: 2px solid currentColor;
+      display: inline-block;
+      border-radius: 3px;
+    }
+
+    .trust-strip {
+      background: white;
+      padding: 66px 58px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .trust-inner {
+      max-width: 1480px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .trust-item {
+      display: grid;
+      grid-template-columns: 58px 1fr;
+      gap: 24px;
+      padding: 0 42px;
+      border-right: 1px solid var(--line);
+    }
+
+    .trust-item:first-child {
+      padding-left: 0;
+    }
+
+    .trust-item:last-child {
+      border-right: none;
+      padding-right: 0;
+    }
+
+    .trust-icon {
+      width: 52px;
+      height: 52px;
+      border: 3px solid var(--blue);
+      border-radius: 50%;
+      color: var(--blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      font-weight: 900;
+    }
+
+    .trust-item h3 {
+      font-size: 19px;
+      line-height: 1.08;
+      font-weight: 950;
+      text-transform: uppercase;
+      color: var(--navy);
+      margin-bottom: 16px;
+    }
+
+    .trust-item p {
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 260px;
+    }
+
+    .services {
+      padding: 58px 42px 70px;
+      background: #fff;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .section-title h2 {
+      font-size: 39px;
+      line-height: 1;
+      font-weight: 950;
+      color: var(--navy);
+      text-transform: uppercase;
+    }
+
+    .section-title .small-rule {
+      width: 62px;
+      height: 4px;
+      background: var(--blue);
+      margin: 18px auto 0;
+    }
+
+    .service-grid {
+      max-width: 1480px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 20px;
+    }
+
+    .service-card {
+      min-height: 336px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      background: white;
+      box-shadow: 0 12px 28px rgba(14, 39, 67, .08);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .service-content {
+      padding: 25px 18px 16px;
+      text-align: center;
+      min-height: 180px;
+    }
+
+    .service-icon {
+      color: var(--blue);
+      font-size: 34px;
+      font-weight: 900;
+      margin-bottom: 15px;
+    }
+
+    .service-card h3 {
+      font-size: 16px;
+      line-height: 1.18;
+      font-weight: 950;
+      color: var(--navy);
+      margin-bottom: 13px;
+    }
+
+    .service-card p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .service-card img {
+      width: 100%;
+      height: 156px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .view-services {
+      display: flex;
+      justify-content: center;
+      margin-top: 34px;
+    }
+
+    .outline-button {
+      min-width: 250px;
+      height: 52px;
+      border: 2px solid var(--navy);
+      color: var(--navy);
+      background: white;
+      border-radius: 4px;
+      font-weight: 900;
+      font-size: 14px;
+      letter-spacing: .5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-transform: uppercase;
+    }
+
+    .testimonial {
+      background: linear-gradient(90deg, #eaf4ff 0%, #f8fbff 50%, #ffffff 100%);
+      display: grid;
+      grid-template-columns: 52% 48%;
+      align-items: stretch;
+      min-height: 285px;
+    }
+
+    .quote-box {
+      padding: 62px 82px;
+      display: flex;
+      align-items: center;
+      gap: 38px;
+    }
+
+    .quote-mark {
+      font-size: 102px;
+      line-height: .7;
+      color: var(--blue);
+      font-weight: 900;
+    }
+
+    .quote-text p {
+      font-size: 23px;
+      max-width: 650px;
+      color: var(--text);
+      margin-bottom: 22px;
+    }
+
+    .stars {
+      color: var(--blue);
+      font-size: 26px;
+      letter-spacing: 5px;
+      margin-bottom: 10px;
+    }
+
+    .quote-text span {
+      color: var(--text);
+      font-size: 17px;
+    }
+
+    .testimonial-image {
+      background-image: url("https://i.imgur.com/4X1tLhv.jpeg");
+      background-size: cover;
+      background-position: center;
+      min-height: 285px;
+    }
+
+    .contact-band {
+      background: #fff;
+      padding: 46px 58px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .contact-inner {
+      max-width: 1480px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .contact-card {
+      display: grid;
+      grid-template-columns: 62px 1fr;
+      gap: 22px;
+      padding: 0 36px;
+      border-right: 1px solid var(--line);
+    }
+
+    .contact-card:first-child {
+      padding-left: 0;
+    }
+
+    .contact-card:last-child {
+      border-right: none;
+      padding-right: 0;
+    }
+
+    .contact-icon {
+      width: 50px;
+      height: 50px;
+      border: 3px solid var(--blue);
+      color: var(--blue);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 22px;
+    }
+
+    .contact-card h3 {
+      font-size: 15px;
+      font-weight: 950;
+      color: var(--navy);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .contact-card p {
+      font-size: 17px;
+      color: var(--text);
+    }
+
+    .contact-card a {
+      color: var(--blue);
+      display: inline-block;
+      margin-top: 4px;
+      font-weight: 800;
+    }
+
+    .site-footer {
+      background: linear-gradient(135deg, #071f36, #06162b);
+      color: white;
+      padding: 60px 58px 26px;
+    }
+
+    .footer-inner {
+      max-width: 1480px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.3fr .7fr .9fr .8fr;
+      gap: 70px;
+      padding-bottom: 42px;
+    }
+
+    .footer-brand {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .footer-brand .brand-mark {
+      width: 62px;
+      height: 62px;
+      border-color: var(--blue);
+    }
+
+    .footer-brand strong {
+      display: block;
+      font-size: 32px;
+      line-height: .9;
+      font-weight: 950;
+    }
+
+    .footer-brand span {
+      display: block;
+      color: #2490ff;
+      font-weight: 900;
+      letter-spacing: .7px;
+      margin-top: 3px;
+    }
+
+    .footer-about p {
+      font-size: 17px;
+      color: #e6edf5;
+      margin-top: 10px;
+    }
+
+    .footer-col h3 {
+      font-size: 14px;
+      font-weight: 950;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .footer-col a,
+    .footer-col p {
+      display: block;
+      color: #dbe7f5;
+      font-size: 16px;
+      margin-bottom: 8px;
+    }
+
+    .socials {
+      display: flex;
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .social {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 950;
+      font-size: 18px;
+    }
+
+    .social.fb { background: #1267d8; }
+    .social.ig { background: #e24485; }
+    .social.yelp { background: #d32323; }
+
+    .footer-bottom {
+      max-width: 1480px;
+      margin: 0 auto;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255,255,255,.16);
+      display: flex;
+      justify-content: space-between;
+      color: #d4dfeb;
+      font-size: 14px;
+    }
+
+    @media (max-width: 1100px) {
+      .nav-inner {
+        grid-template-columns: 1fr auto;
+      }
+
+      .main-nav {
+        display: none;
+      }
+
+      .hero-image {
+        min-height: 520px;
+        padding-top: 55px;
+      }
+
+      .service-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .trust-inner {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 38px;
+      }
+
+      .trust-item {
+        border-right: none;
+        padding: 0;
+      }
+
+      .testimonial {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-inner {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 720px) {
+      .site-header {
+        height: auto;
+        padding: 18px;
+      }
+
+      .nav-inner {
+        grid-template-columns: 1fr;
+      }
+
+      .phone-link {
+        justify-content: flex-start;
+        font-size: 18px;
+      }
+
+      .brand-text strong {
+        font-size: 25px;
+      }
+
+      .brand-text span {
+        font-size: 12px;
+      }
+
+      .hero-image {
+        min-height: 430px;
+        padding: 42px 20px 0;
+      }
+
+      .hero-image h1 {
+        font-size: 42px;
+      }
+
+      .cta-bar {
+        padding: 22px 18px;
+      }
+
+      .cta-inner {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .trust-strip,
+      .services,
+      .contact-band,
+      .site-footer {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      .trust-inner,
+      .contact-inner,
+      .footer-inner {
+        grid-template-columns: 1fr;
+      }
+
+      .service-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-card {
+        border-right: none;
+        padding: 0;
+      }
+
+      .quote-box {
+        padding: 46px 26px;
+      }
+
+      .quote-text p {
+        font-size: 19px;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        gap: 12px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="brand" href="#">
+        <div class="brand-mark"></div>
+        <div class="brand-text">
+          <strong>COMMUNITY</strong>
+          <span>AUTO REPAIR SERVICE</span>
+        </div>
+      </a>
+
+      <nav class="main-nav">
+        <a href="#" class="active">HOME</a>
+        <a href="#services">SERVICES</a>
+        <a href="#about">ABOUT US</a>
+        <a href="#reviews">REVIEWS</a>
+        <a href="#contact">CONTACT</a>
+      </nav>
+
+      <a class="phone-link" href="tel:7149924900">
+        <span class="phone-icon"></span>
+        <span>(714) 992-4900</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="hero">
+      <div class="hero-image">
+        <h1>Honest Service &amp; Quality Repairs</h1>
+      </div>
+    </section>
+
+    <section class="cta-bar">
+      <div class="cta-inner">
+        <a class="cta-button primary" href="#contact">
+          <span class="button-icon"></span>
+          Schedule Service
+        </a>
+
+        <a class="cta-button" href="tel:7149924900">
+          <span class="button-icon"></span>
+          Call Now
+        </a>
+
+        <a class="cta-button" href="mailto:quest.mullins@gmail.com?subject=Community%20Auto%20Repair%20Estimate%20Request">
+          <span class="button-icon"></span>
+          Get Estimate
+        </a>
+      </div>
+    </section>
+
+    <section class="trust-strip">
+      <div class="trust-inner">
+        <div class="trust-item">
+          <div class="trust-icon">A</div>
+          <div>
+            <h3>BMW &amp; European<br>Specialists</h3>
+            <p>Expert care for BMW, Mercedes, Audi, Porsche &amp; more.</p>
+          </div>
+        </div>
+
+        <div class="trust-item">
+          <div class="trust-icon">T</div>
+          <div>
+            <h3>Experienced<br>Technicians</h3>
+            <p>ASE certified with years of hands-on experience.</p>
+          </div>
+        </div>
+
+        <div class="trust-item">
+          <div class="trust-icon">✓</div>
+          <div>
+            <h3>Honest &amp; Reliable<br>Service</h3>
+            <p>Straightforward answers. No upsell. No surprises.</p>
+          </div>
+        </div>
+
+        <div class="trust-item">
+          <div class="trust-icon">P</div>
+          <div>
+            <h3>Local Fullerton<br>Auto Repair</h3>
+            <p>Proudly serving our community with integrity.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="services" id="services">
+      <div class="section-title">
+        <h2>Our Services</h2>
+        <div class="small-rule"></div>
+      </div>
+
+      <div class="service-grid">
+        <article class="service-card">
+          <div class="service-content">
+            <div class="service-icon">▣</div>
+            <h3>Diagnostics &amp;<br>Troubleshooting</h3>
+            <p>Advanced computer diagnostics.</p>
+          </div>
+          <img src="https://i.imgur.com/4X1tLhv.jpeg" alt="Diagnostics" />
+        </article>
+
+        <article class="service-card">
+          <div class="service-content">
+            <div class="service-icon">◧</div>
+            <h3>Maintenance &amp;<br>Oil Service</h3>
+            <p>Keep your vehicle running at its best.</p>
+          </div>
+          <img src="https://i.imgur.com/dpQEhD3.jpeg" alt="Oil service" />
+        </article>
+
+        <article class="service-card">
+          <div class="service-content">
+            <div class="service-icon">◎</div>
+            <h3>Brakes, Suspension<br>&amp; Steering</h3>
+            <p>Safety and performance you can trust.</p>
+          </div>
+          <img src="https://i.imgur.com/zYD5uVv.jpeg" alt="Brakes" />
+        </article>
+
+        <article class="service-card">
+          <div class="service-content">
+            <div class="service-icon">✣</div>
+            <h3>Cooling System<br>&amp; AC Service</h3>
+            <p>Stay cool. We fix leaks, fans, radiators &amp; more.</p>
+          </div>
+          <img src="https://i.imgur.com/LyJIOQR.jpeg" alt="Cooling system" />
+        </article>
+
+        <article class="service-card">
+          <div class="service-content">
+            <div class="service-icon">▰</div>
+            <h3>Performance &amp;<br>Exhaust</h3>
+            <p>Upgrades, tuning &amp; exhaust solutions.</p>
+          </div>
+          <img src="https://i.imgur.com/Ii5mUhn.jpeg" alt="Performance exhaust" />
+        </article>
+
+        <article class="service-card">
+          <div class="service-content">
+            <div class="service-icon">▱</div>
+            <h3>General Auto<br>Repair</h3>
+            <p>From check engine lights to major repairs.</p>
+          </div>
+          <img src="https://i.imgur.com/4X1tLhv.jpeg" alt="General auto repair" />
+        </article>
+      </div>
+
+      <div class="view-services">
+        <a href="#contact" class="outline-button">View All Services</a>
+      </div>
+    </section>
+
+    <section class="testimonial" id="reviews">
+      <div class="quote-box">
+        <div class="quote-mark">“</div>
+        <div class="quote-text">
+          <p>
+            Community Auto Repair is the only shop I trust with my BMW.
+            Fair pricing, honest work, and always explained everything clearly.
+          </p>
+          <div class="stars">★★★★★</div>
+          <span>— Chris R., Fullerton</span>
+        </div>
+      </div>
+
+      <div class="testimonial-image"></div>
+    </section>
+
+    <section class="contact-band" id="contact">
+      <div class="contact-inner">
+        <div class="contact-card">
+          <div class="contact-icon">P</div>
+          <div>
+            <h3>Visit Us</h3>
+            <p>901 W Commonwealth Ave<br>Fullerton, CA 92832</p>
+            <a href="https://www.google.com/maps/search/?api=1&query=901%20W%20Commonwealth%20Ave%2C%20Fullerton%2C%20CA%2092832" target="_blank">
+              Get Directions →
+            </a>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-icon">H</div>
+          <div>
+            <h3>Hours</h3>
+            <p>Mon - Fri: 8:00AM - 6:00PM</p>
+            <p>Saturday: 8:00AM - 1:00PM</p>
+            <p>Sunday: Closed</p>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-icon">C</div>
+          <div>
+            <h3>Call Us</h3>
+            <p>(714) 992-4900</p>
+            <a href="mailto:quest.mullins@gmail.com?subject=Community%20Auto%20Repair%20Service%20Request">
+              Send Us a Message →
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-about">
+        <div class="footer-brand">
+          <div class="brand-mark"></div>
+          <div>
+            <strong>COMMUNITY</strong>
+            <span>AUTO REPAIR SERVICE</span>
+          </div>
+        </div>
+
+        <p>Your neighborhood mechanic.</p>
+        <p><strong>Your trusted shop.</strong></p>
+      </div>
+
+      <div class="footer-col">
+        <h3>Quick Links</h3>
+        <a href="#">Home</a>
+        <a href="#services">Services</a>
+        <a href="#about">About Us</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#contact">Contact</a>
+      </div>
+
+      <div class="footer-col">
+        <h3>Serving Fullerton &amp;<br>Surrounding Areas</h3>
+        <p>Fullerton</p>
+        <p>Yorba Linda</p>
+        <p>Buena Park</p>
+        <p>Anaheim</p>
+        <p>Placentia</p>
+      </div>
+
+      <div class="footer-col">
+        <h3>Follow Us</h3>
+        <div class="socials">
+          <a class="social fb" href="#">f</a>
+          <a class="social ig" href="#">i</a>
+          <a class="social yelp" href="#">y</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2024 Community Auto Repair Service. All Rights Reserved.</p>
+      <p>Privacy Policy &nbsp; | &nbsp; Terms of Service</p>
+    </div>
+  </footer>
+
+</body>
+</html>
